@@ -106,3 +106,39 @@ window.addEventListener('scroll', () => {
 }, {passive: true});
 window.addEventListener('resize', updateNavigation);
 updateNavigation();
+
+// Animate once on arrival. Content remains visible without JavaScript.
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (!reducedMotion.matches) {
+        entry.target.animate([{ opacity: .55, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 330, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
+    }
+  }, { threshold: .12 });
+  for (const row of document.querySelectorAll('.project-card, .section-label')) observer.observe(row);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      observer.disconnect();
+      for (const row of document.querySelectorAll('.project-card, .section-label')) {
+        for (const animation of row.getAnimations()) animation.cancel();
+      }
+    }
+  });
+}
+
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    if (reducedMotion.matches) return;
+    for (const card of document.querySelectorAll('.project-card:not([hidden])')) {
+      for (const animation of card.getAnimations()) animation.cancel();
+      card.animate([
+        { opacity: .55, transform: 'translateX(-12px)' },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 275, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
+  });
+}

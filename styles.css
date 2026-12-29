@@ -294,3 +294,43 @@ nav a::after { transition: transform 350ms var(--ease); }
 .project-card:has(.project[open]) { background: var(--soft); }
 @media (max-width: 1000px) { .project-card > .summary-evidence { padding-left: 44px; } }
 @media (max-width: 760px) { .project-card > .summary-evidence { padding-left: 36px; padding-right: 0; } }
+
+/* Preserve the monochrome palette while giving the work section a clearer rhythm. */
+body { background-image: radial-gradient(ellipse at 75% 0%, #1d1d1b 0%, transparent 35rem); }
+.hero h1 { letter-spacing: -.065em; }
+.portrait-stage { isolation: isolate; }
+.portrait-stage { position: relative; }
+.project summary:focus-visible { outline-offset: -3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-name { transition: transform 250ms var(--ease); }
+  .project summary:hover .project-name { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: portfolio-enter 440ms var(--ease) both; }
+  .hero-role { animation: portfolio-enter 380ms 55ms var(--ease) both; }
+  .portrait-stage { animation: portfolio-portrait 560ms var(--ease) both; }
+}
+@keyframes portfolio-enter { from { opacity: .35; transform: translateY(12px); } }
+@keyframes portfolio-portrait { from { opacity: .5; transform: scale(.98); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project[open] > .project-detail { animation: portfolio-detail 280ms var(--ease) both; }
+  .project-card { transition: background-color 220ms ease; }
+}
+@keyframes portfolio-detail { from { opacity: .55; transform: translateY(5px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .summary-evidence a .icon, .socials a .icon {
+    transition: transform 230ms var(--ease);
+  }
+  :is(.summary-evidence, .socials) a:is(:hover, :focus-visible) .icon {
+    transform: translate(3px, -3px);
+  }
+  .timeline[open] > p { animation: portfolio-detail 280ms var(--ease) both; }
+  .timeline[open] > p + p { animation-delay: 45ms; }
+  .project-toggle, .mini-plus { transition: transform 250ms var(--ease), color 200ms; }
+  .project summary:active .project-toggle { transform: scale(.85); }
+  .project-card:focus-within { background-color: var(--soft); }
+  #project-filters button { transition: color 180ms, background-color 180ms, transform 180ms var(--ease); }
+  #project-filters button:active { transform: scale(.95); }
+}
